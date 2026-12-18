@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, viewport-fit=cover">
     <meta name="theme-color" id="theme-color-meta" content="#fffbeb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" id="apple-status-bar-meta" content="default">
     <title>APEX Institute OF Education | Best Classes in Bibile</title>
     
     <meta name="description" content="Looking for the best tuition classes in Bibile? APEX Institute offers expert-led classes for Grades 1-11 with smart-board technology. Join our 2027 batches today!">
@@ -32,6 +34,22 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script>
+        /* Apply dark mode on <html> immediately before paint so iOS Safari top/bottom bars match */
+        (function initEarlyTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            if (isDark) {
+                document.documentElement.classList.add('dark-mode');
+                const metaTheme = document.getElementById('theme-color-meta');
+                if (metaTheme) metaTheme.setAttribute('content', '#121212');
+                const statusMeta = document.getElementById('apple-status-bar-meta');
+                if (statusMeta) statusMeta.setAttribute('content', 'black-translucent');
+            }
+        })();
+    </script>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -56,6 +74,7 @@
     <style>
         :root {
             --bg-color: #fffbeb54; 
+            --bg-solid: #fffbeb;
             --primary-grad: linear-gradient(135deg, #FF3B30 0%, #FF9500 100%);
             --bg-grad: linear-gradient(135deg, #fffbeb 0%, #fefce8 100%);
             --orange: #FF9500;
@@ -75,8 +94,10 @@
             --transition: all 0.5s var(--ease-smooth);
         }
 
+        html.dark-mode,
         body.dark-mode {
             --bg-color: #1212128d; 
+            --bg-solid: #121212;
             --bg-grad: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
             --dark: #E5E5EA;
             --slate: #8E8E93;
@@ -262,13 +283,26 @@
             outline-offset: 2px;
         }
 
-        html { scroll-behavior: smooth; }
+        /* Solid background on html so iOS Safari top/bottom bars & overscroll match theme */
+        html {
+            scroll-behavior: smooth;
+            background-color: #fffbeb;
+            color-scheme: light;
+            transition: background-color 0.5s var(--ease-smooth);
+        }
+
+        html.dark-mode {
+            background-color: #121212;
+            color-scheme: dark;
+        }
         
         body { 
+            background-color: var(--bg-solid);
             color: var(--dark); 
             line-height: 1.6; 
             overflow-x: hidden; 
-            min-height: 100vh; 
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
             display: flex;
             flex-direction: column;
             transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth); 
@@ -305,14 +339,14 @@
             background: var(--nav-bg); 
             -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
             padding: 12px 30px; display: flex; justify-content: space-between; align-items: center;
-            box-shadow: var(--shadow-glass); position: sticky; top: 20px; z-index: 1000;
+            box-shadow: var(--shadow-glass); position: sticky; top: calc(16px + env(safe-area-inset-top)); z-index: 1000;
             border: 1px solid var(--nav-border); transition: var(--transition);
-            border-radius: 50px; width: 90%; max-width: 1200px; margin: 20px auto 0;
+            border-radius: 50px; width: 90%; max-width: 1200px; margin: calc(16px + env(safe-area-inset-top)) auto 0;
             animation: navSlideDown 0.7s var(--ease-smooth) both;
         }
 
         nav.navbar.scrolled {
-            top: 10px;
+            top: calc(8px + env(safe-area-inset-top));
             padding: 8px 30px;
             box-shadow: 0 12px 32px rgba(0,0,0,0.12);
             border-color: var(--nav-border);
@@ -905,11 +939,11 @@
         .modal-whatsapp-btn { background: #34C759; color: white; padding: 15px; border-radius: 14px; font-weight: 700; border: none; cursor: pointer; width: 100%; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.3s var(--ease-smooth), background 0.25s ease, box-shadow 0.3s ease; }
         .modal-whatsapp-btn:hover { background: #2A9E48; transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 24px rgba(52, 199, 89, 0.3); }
 
-        .whatsapp-float { position: fixed; bottom: 24px; right: 20px; background: #34C759; color: white; padding: 12px 26px; border-radius: 100px; font-weight: 700; display: flex; align-items: center; gap: 10px; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.25); animation: jump 3s infinite ease-in-out; outline: none; transition: transform 0.3s var(--ease-smooth), background 0.25s ease; }
+        .whatsapp-float { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: 20px; background: #34C759; color: white; padding: 12px 26px; border-radius: 100px; font-weight: 700; display: flex; align-items: center; gap: 10px; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.25); animation: jump 3s infinite ease-in-out; outline: none; transition: transform 0.3s var(--ease-smooth), background 0.25s ease; }
         .whatsapp-float:hover { transform: scale(1.08); background: #2A9E48; animation-play-state: paused; }
         @keyframes jump { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } 60% { transform: translateY(-6px); } }
 
-        footer { background: #1C1C1E; color: white; padding: 36px 10% 90px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; transition: var(--transition); }
+        footer { background: #1C1C1E; color: white; padding: 36px 10% calc(90px + env(safe-area-inset-bottom)); text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; transition: var(--transition); }
         footer p { margin: 0; width: 100%; color: #8E8E93; }
         .creator-container { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; }
         .creator-tag { font-size: 0.75rem; color: #8E8E93; opacity: 0.9; }
@@ -924,7 +958,7 @@
         }
 
         @media (max-width: 768px) {
-            nav.navbar { width: 94%; top: 15px; margin-top: 15px; padding: 10px 14px; gap: 6px; }
+            nav.navbar { width: 94%; top: calc(10px + env(safe-area-inset-top)); margin-top: calc(10px + env(safe-area-inset-top)); padding: 10px 14px; gap: 6px; }
             .nav-left { gap: 8px; }
             .header-logo-img { width: 36px; height: 36px; }
             .lang-toggle { width: 30px; height: 30px; font-size: 0.78rem; }
@@ -990,7 +1024,7 @@
             .modal-box { padding: 30px 24px; }
             .map-container { height: 300px; border-radius: 20px; }
             .coming-soon-content h2 { font-size: 2.2rem; }
-            .whatsapp-float { padding: 11px 18px; font-size: 0.9rem; right: 14px; bottom: 16px; }
+            .whatsapp-float { padding: 11px 18px; font-size: 0.9rem; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
             .builder-card { justify-content: center; text-align: center; padding: 24px 20px; }
             .builder-profile { flex-direction: column; }
         }
@@ -1031,16 +1065,9 @@
         });
         document.addEventListener('dragstart', event => event.preventDefault());
 
-        (function initEarlyTheme() {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-            if (isDark) {
-                document.body.classList.add('dark-mode');
-                const metaTheme = document.getElementById('theme-color-meta');
-                if (metaTheme) metaTheme.setAttribute('content', '#121212');
-            }
-        })();
+        if (document.documentElement.classList.contains('dark-mode')) {
+            document.body.classList.add('dark-mode');
+        }
     </script>
 
     <div class="top-blur-strip" aria-hidden="true"></div>
@@ -1577,19 +1604,43 @@
             }
         }, { passive: true });
 
+        /* Force iOS Safari to re-sample top/bottom bar color immediately */
+        function updateIosChromeColor(isDark) {
+            const color = isDark ? '#121212' : '#fffbeb';
+            const oldMeta = document.getElementById('theme-color-meta');
+            const newMeta = document.createElement('meta');
+            newMeta.name = 'theme-color';
+            newMeta.id = 'theme-color-meta';
+            newMeta.content = color;
+            if (oldMeta && oldMeta.parentNode) {
+                oldMeta.parentNode.replaceChild(newMeta, oldMeta);
+            } else {
+                document.head.appendChild(newMeta);
+            }
+
+            const statusMeta = document.getElementById('apple-status-bar-meta');
+            if (statusMeta) {
+                statusMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+            }
+        }
+
         function syncThemeIcon() {
-            const isDark = document.body.classList.contains('dark-mode');
+            const isDark = document.documentElement.classList.contains('dark-mode') || document.body.classList.contains('dark-mode');
+            document.documentElement.classList.toggle('dark-mode', isDark);
+            document.body.classList.toggle('dark-mode', isDark);
             const icon = document.getElementById('theme-icon');
             if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-            const metaTheme = document.getElementById('theme-color-meta');
-            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121212' : '#fffbeb');
+            updateIosChromeColor(isDark);
         }
 
         function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
+            const isDark = !document.documentElement.classList.contains('dark-mode');
+            document.documentElement.classList.toggle('dark-mode', isDark);
+            document.body.classList.toggle('dark-mode', isDark);
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            syncThemeIcon();
+            const icon = document.getElementById('theme-icon');
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            updateIosChromeColor(isDark);
         }
         syncThemeIcon();
 
